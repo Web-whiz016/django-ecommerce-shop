@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Shop - Cart & Checkout</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0;">
+
+    <div style="background-color: #333; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
+        <a href="index.html" style="color: white; text-decoration: none; font-size: 24px; font-weight: bold;">SimpleShop</a>
+        <a href="{% url 'home' %}" style="background-color: #6c757d; color: white; text-decoration: none; padding: 10px 20px; border-radius: 4px; font-size: 16px; display: inline-block; margin-top: 15px;">Keep Shopping</a>
+    </div>
+
+    <div style="max-width: 1000px; margin: 30px auto; padding: 0 20px;">
+        <h1 style="color: #333;">Your Shopping Cart</h1>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 25px;">
+            
+            <div id="cart-items-container" style="flex: 2; min-width: 350px;">
+                
+                <div style="background-color: white; padding: 15px; border: 1px solid #ddd; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100" alt="Thumb" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+                        <div>
+                            <h4 style="margin: 0; color: #333;">Wireless Headphones</h4>
+                            <p style="margin: 5px 0 0 0; font-size: 14px; color: #666;">$49.99 each</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <span style="font-size: 14px; font-weight: bold; color: #555;">Qty: 1</span>
+                        <span style="font-weight: bold; color: #333;">$49.99</span>
+                        <button style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;">Remove</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="flex: 1; min-width: 300px; background-color: white; padding: 20px; border: 1px solid #ddd; border-radius: 6px; height: fit-content;">
+                <h3 style="margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; color: #333;">Order Summary</h3>
+                
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: #666;">
+                    <span>Subtotal:</span>
+                    <span id="summary-subtotal">$49.99</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px; color: #666;">
+                    <span>Shipping:</span>
+                    <span style="color: green; font-weight: bold;">FREE</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; border-top: 1px solid #eee; padding-top: 15px; margin-bottom: 20px;">
+                    <span>Total Amount:</span>
+                    <span id="summary-total" style="color: #e44d26;">$49.99</span>
+                </div>
+
+                <form id="checkout-form" style="display: flex; flex-direction: column; gap: 12px;">
+                    <h4 style="margin: 0; color: #555;">Shipping Destination</h4>
+                    <input type="text" placeholder="Your Full Name" required style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                    <input type="text" placeholder="Complete Street Address" required style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                    
+                    <button type="submit" style="background-color: #28a745; color: white; border: none; padding: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 5px;">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+<script src="{% static 'store.js' %}"></script>
+</body>
+</html>

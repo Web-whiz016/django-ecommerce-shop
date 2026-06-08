@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Shop - Product Details</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0;">
+
+   <div style="background-color: #333; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
+        <a href="{% url 'home' %}" style="color: white; text-decoration: none; font-size: 24px; font-weight: bold;">SimpleShop</a>
+        <a href="{% url 'cart' %}" style="color: white; text-decoration: none;">Cart</a>
+    </div>
+
+    <div style="max-width: 800px; margin: 40px auto; padding: 20px; background-color: white; border: 1px solid #ddd; border-radius: 8px;">
+        <a href="{% url 'home' %}" style="color: #007bff; text-decoration: none; display: inline-block; margin-bottom: 20px;">&larr; Back to Product List</a>
+        
+        <div id="product-container" style="display: flex; flex-wrap: wrap; gap: 30px;">
+            <div style="flex: 1; min-width: 300px;">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Product Image" style="width: 100%; border-radius: 4px;">
+            </div>
+            
+            <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h1 style="margin: 0 0 10px 0; color: #333;">Wireless Headphones</h1>
+                    <p style="font-size: 24px; font-weight: bold; color: #e44d26; margin: 0 0 15px 0;">$49.99</p>
+                    <h4 style="margin: 0 0 5px 0; color: #555;">Product Overview:</h4>
+                    <p style="color: #666; line-height: 1.5; margin: 0 0 20px 0;">
+                        Experience top tier clarity audio with noise cancellation. Features include soft over-ear cushions for comfort and up to 30 hours of continuous playing runtime.
+                    </p>
+                </div>
+                
+                <div style="border-top: 1px solid #eee; padding-top: 15px;">
+                    <label for="qty-input" style="font-weight: bold; font-size: 14px; color: #333;">Select Quantity:</label>
+                    <input type="number" id="qty-input" value="1" min="1" style="width: 60px; padding: 6px; border: 1px solid #ccc; border-radius: 4px; margin-left: 10px; margin-bottom: 15px; text-align: center;">
+                    
+                    <button style="width: 100%; background-color: #007bff; color: white; border: none; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer;">
+                        Add to Shopping Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{% static 'store.js' %}"></script>
+</body>
+</html>
